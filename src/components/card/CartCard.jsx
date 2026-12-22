@@ -59,19 +59,39 @@ const CartCard = () => {
                             {/* Row2 */}
                             <div className='flex justify-between'>
                                 {/* Left */}
-                                <div className='border rounded-sm px-2 py-1 flex items-center'>
-                                    <button
-                                        onClick={() => actionUpdateQuantity(item.id, item.count - 1)}
-                                        className='px-2 py-1 bg-gray-200 
-                            rounded-sm hover:bg-gray-400'><Minus size={16} /></button>
+                                <div className='flex gap-2 items-center'>
 
-                                    <span className='px-4 '>{item.count}</span>
+                                    {/* รูปภาพสินค้า */}
+                                    <Link to={`/product/${item.id}`}>
+                                        {
+                                            item.images && item.images.length > 0
+                                                ? <img
+                                                    className='w-16 h-16 rounded-md cursor-pointer'
+                                                    src={item.images[0].url}
+                                                    alt={item.title}
+                                                />
+                                                : <div className='w-16 h-16 bg-gray-200 
+                    rounded-md flex text-center items-center'>
+                                                    No Image
+                                                </div>
+                                        }
+                                    </Link>
 
-                                    <button
-                                        onClick={() => actionUpdateQuantity(item.id, item.count + 1)}
-                                        className='px-2 py-1 bg-gray-200 
-                            rounded-sm  hover:bg-gray-400 '><Plus size={16} /></button>
+                                    {/* ชื่อและรายละเอียดสินค้า */}
+                                    <div>
+                                        <Link to={`/product/${item.id}`}>
+                                            <p className='font-bold hover:text-blue-500 cursor-pointer'>
+                                                {item.title}
+                                            </p>
+                                        </Link>
+
+                                        <p className='text-sm'>{item.description}</p>
+                                    </div>
+
                                 </div>
+
+
+
                                 {/* Right */}
                                 <div className='font-bold text-blue-500'>
                                     {numberFormat(item.price * item.count)}

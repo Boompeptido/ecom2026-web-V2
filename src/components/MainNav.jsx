@@ -24,7 +24,7 @@ const MainNav = () => {
                     <div className='flex items-center gap-6'>
                         <Link to={'/'}
                             className=' text-2xl font-bold'>
-                            LOGO
+                            Allyouwantshopp
                         </Link>
 
                         <NavLink
@@ -61,6 +61,16 @@ const MainNav = () => {
                                  px-2
                                  '>{carts.length}</span>)
                             }
+                        </NavLink>
+
+                        <NavLink
+                            className={({ isActive }) =>
+                                isActive
+                                    ? 'bg-gray-200 px-3 py-2 rounded-md text-sm font-medium'
+                                    : 'px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-200'
+                            }
+                            to={'/service'}>
+                            Service
                         </NavLink>
 
                     </div>

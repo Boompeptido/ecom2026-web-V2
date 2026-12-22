@@ -59,7 +59,7 @@ const Registor = () => {
         // console.log('Ok ลูกพี่')
         //Send to Backend
         try {
-            const res = await axios.post('https://ecom2026-api-9yqo.vercel.app/api/registor', data)
+            const res = await axios.post('https://ecom2026-api-v2.vercel.app/api/registor', data)
             //argument ที่เราจะส่งไปหลังบ้านตัวที่1 คือ url  ตัวที่2 คือ dataขของเราฝนตัวอย่างนี้คือ form
             // console.log(res.data)
             toast.success(res.data)

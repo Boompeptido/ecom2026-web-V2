@@ -58,7 +58,7 @@ const ecomStore = (set, get) => ({  //เป็นarrow fn ที่return อ�
 
 
     actionLogin: async (form) => {
-        const res = await axios.post('https://ecom2026-api-9yqo.vercel.app/api/login', form)
+        const res = await axios.post('https://ecom2026-api-v2.vercel.app/api/login', form)
         //argument ที่เราจะส่งไปหลังบ้านตัวที่1 คือ url  ตัวที่2 คือ dataขของเราฝนตัวอย่างนี้คือ form
         // console.log(res.data.token)
         set({
